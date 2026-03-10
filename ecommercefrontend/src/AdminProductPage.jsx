@@ -36,8 +36,9 @@ const AdminProductPage = () => {
       setError('Failed to fetch from backend. Showing demo data.');
       if (products.length === 0) {
         setProducts([
-          { _id: '1', name: 'Premium Wireless Headphones', price: 299.99, description: 'Noise-cancelling over-ear headphones.', category: 'Electronics', imageUrl: 'https://via.placeholder.com/150', stock: 50 },
-          { _id: '2', name: 'Ergonomic Office Chair', price: 199.50, description: 'Adjustable lumbar support.', category: 'Furniture', imageUrl: 'https://via.placeholder.com/150', stock: 15 },
+          { _id: '1', name: 'Premium Wireless Headphones', price: 299.99, description: 'Noise-cancelling over-ear headphones.', category: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80', stock: 50 },
+          { _id: '2', name: 'Ergonomic Office Chair', price: 199.50, description: 'Adjustable lumbar support.', category: 'Furniture', image: 'https://images.unsplash.com/photo-1505740106531-4243f7383311?auto=format&fit=crop&w=800&q=80', stock: 15 },
+          { _id: '3', name: 'Smart Watch Series 7', price: 399.00, description: 'Advanced fitness tracking.', category: 'Electronics', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80', stock: 25 },
         ]);
       }
     } finally {
@@ -66,7 +67,8 @@ const AdminProductPage = () => {
     } catch (err) {
       console.error("Error saving product:", err);
       setSuccess('');
-      setError('Failed to save product. Check console log.');
+      const errorMsg = err.response?.data?.message || err.message || 'Failed to save product.';
+      setError(`Error: ${errorMsg}`);
       // Demo fallback behavior
       if (err.message === 'Network Error' || err.code === 'ERR_NETWORK') {
         if (editingId) {
@@ -187,8 +189,17 @@ const AdminProductPage = () => {
               products.map(product => (
                 <div key={product._id} className="product-card">
                   <div className="card-image-container">
-                    {product.imageUrl ? (
-                      <img src={product.imageUrl} alt={product.name} className="product-image" />
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="product-image"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1560393464-5c69a73c5770?auto=format&fit=crop&w=400&q=60';
+                          e.target.classList.add('error-image');
+                        }}
+                      />
                     ) : (
                       <div className="placeholder-img" />
                     )}

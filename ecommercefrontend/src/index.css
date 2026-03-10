@@ -13,8 +13,8 @@
   --text-main: #111827;
   --text-muted: #616161;
   --border-color: #e4e5e7;
-  --border-radius: 8px;
-  --sidebar-width: 240px;
+  --border-radius: 6px;
+  --sidebar-width: 200px;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -30,7 +30,8 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-main);
-  line-height: 1.5;
+  line-height: 1.4;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -47,13 +48,36 @@ body {
 
 .sidebar {
   width: var(--sidebar-width);
-  background-color: #ebebeb;
+  background-color: #f7f7f7;
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   position: fixed;
   height: 100vh;
-  z-index: 20;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #d1d5db;
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .nav-brand {
@@ -117,19 +141,34 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  transition: margin-left 0.3s ease;
 }
 
 .topbar {
   background: var(--panel-bg);
-  height: 4rem;
+  height: 3.5rem;
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  padding: 0 2rem;
-  justify-content: flex-end;
+  padding: 0 1.5rem;
+  justify-content: space-between;
   position: sticky;
   top: 0;
   z-index: 10;
+}
+
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  color: var(--text-main);
+  padding: 0.5rem;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
 }
 
 /* Skeletons */
@@ -189,7 +228,7 @@ body {
 .admin-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.25rem;
 }
 
 .admin-header {
@@ -197,7 +236,7 @@ body {
 }
 
 .admin-header h1 {
-  font-size: 2.25rem;
+  font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text-main);
@@ -205,8 +244,8 @@ body {
 
 .admin-header p {
   color: var(--text-muted);
-  font-size: 1.125rem;
-  margin-top: 0.5rem;
+  font-size: 1rem;
+  margin-top: 0.25rem;
 }
 
 .admin-content {
@@ -322,7 +361,7 @@ select:focus {
 
 textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 100px;
 }
 
 select {
@@ -433,12 +472,14 @@ button {
   overflow-x: auto;
   border-radius: 8px;
   border: 1px solid var(--border-color);
+  -webkit-overflow-scrolling: touch;
 }
 
 .product-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
+  min-width: 800px;
 }
 
 .product-table th {
@@ -458,6 +499,79 @@ button {
   border-bottom: 1px solid var(--border-color);
   vertical-align: middle;
   font-size: 0.925rem;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .admin-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .admin-header p {
+    font-size: 1rem;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .mobile-close {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .form-group.row {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .card-footer button {
+    flex: 1;
+  }
+}
+
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 90;
+  backdrop-filter: blur(2px);
 }
 
 .product-table tbody tr {
@@ -647,8 +761,8 @@ tr.updating-row {
 /* Product Grid */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
   width: 100%;
 }
 

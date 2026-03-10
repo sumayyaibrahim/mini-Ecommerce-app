@@ -69,7 +69,7 @@ const AdminOrdersPage = () => {
 
     try {
       setUpdatingId(orderId);
-      await axios.put(`${API_URL}/${orderId}`, { status: newStatus });
+      await axios.put(`${API_URL}/${orderId}/status`, { status: newStatus });
 
       // Update local state to reflect the change immediately
       setOrders(orders.map(order =>

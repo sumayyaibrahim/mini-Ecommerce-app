@@ -7,7 +7,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
     price: '',
     stock: '',
     category: '',
-    imageUrl: ''
+    image: ''
   });
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         price: initialData.price || '',
         stock: initialData.stock || '',
         category: initialData.category || '',
-        imageUrl: initialData.imageUrl || ''
+        image: initialData.image || ''
       });
     } else {
       setFormData({
@@ -27,7 +27,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         price: '',
         stock: '',
         category: '',
-        imageUrl: ''
+        image: ''
       });
     }
   }, [initialData]);
@@ -48,7 +48,12 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
       alert("Stock cannot be negative");
       return;
     }
-    onSubmit(formData);
+    const submissionData = {
+      ...formData,
+      price: Number(formData.price),
+      stock: Number(formData.stock)
+    };
+    onSubmit(submissionData);
   };
 
   return (
@@ -122,9 +127,10 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         <label>Image URL</label>
         <input
           type="url"
-          name="imageUrl"
-          value={formData.imageUrl}
+          name="image"
+          value={formData.image}
           onChange={handleChange}
+          required
           placeholder="https://..."
         />
       </div>
