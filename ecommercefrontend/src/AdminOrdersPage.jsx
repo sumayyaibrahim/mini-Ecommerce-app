@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './index.css';
 
-const API_URL = 'http://localhost:5000/api/orders';
+const API_URL = 'https://sumayya-ecom-be-601301135282.us-central1.run.app/api/orders';
 
 const AdminOrdersPage = () => {
   const [orders, setOrders] = useState([]);
@@ -25,39 +25,39 @@ const AdminOrdersPage = () => {
       // Fallback for UI demonstration if backend is down
       setError('Failed to fetch from backend. Showing demo data.');
       if (orders.length === 0) {
-          setOrders([
-            { 
-              _id: 'ORD-1001', 
-              customerName: 'Alice Johnson', 
-              items: [
-                { name: 'Premium Wireless Headphones', quantity: 1, price: 299.99 }
-              ], 
-              totalPrice: 299.99, 
-              status: 'Pending',
-              createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
-            },
-            { 
-              _id: 'ORD-1002', 
-              customerName: 'Bob Smith', 
-              items: [
-                { name: 'Ergonomic Office Chair', quantity: 2, price: 199.50 },
-                { name: 'Wireless Mouse', quantity: 1, price: 49.99 }
-              ], 
-              totalPrice: 448.99, 
-              status: 'Shipped',
-              createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
-            },
-            { 
-              _id: 'ORD-1003', 
-              customerName: 'Charlie Davis', 
-              items: [
-                { name: 'Mechanical Keyboard', quantity: 1, price: 129.99 }
-              ], 
-              totalPrice: 129.99, 
-              status: 'Delivered',
-              createdAt: new Date(Date.now() - 86400000 * 10).toISOString()
-            }
-          ]);
+        setOrders([
+          {
+            _id: 'ORD-1001',
+            customerName: 'Alice Johnson',
+            items: [
+              { name: 'Premium Wireless Headphones', quantity: 1, price: 299.99 }
+            ],
+            totalPrice: 299.99,
+            status: 'Pending',
+            createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
+          },
+          {
+            _id: 'ORD-1002',
+            customerName: 'Bob Smith',
+            items: [
+              { name: 'Ergonomic Office Chair', quantity: 2, price: 199.50 },
+              { name: 'Wireless Mouse', quantity: 1, price: 49.99 }
+            ],
+            totalPrice: 448.99,
+            status: 'Shipped',
+            createdAt: new Date(Date.now() - 86400000 * 5).toISOString()
+          },
+          {
+            _id: 'ORD-1003',
+            customerName: 'Charlie Davis',
+            items: [
+              { name: 'Mechanical Keyboard', quantity: 1, price: 129.99 }
+            ],
+            totalPrice: 129.99,
+            status: 'Delivered',
+            createdAt: new Date(Date.now() - 86400000 * 10).toISOString()
+          }
+        ]);
       }
     } finally {
       setLoading(false);
@@ -66,28 +66,28 @@ const AdminOrdersPage = () => {
 
   const handleStatusChange = async (orderId, newStatus) => {
     if (!window.confirm(`Are you sure you want to change status to ${newStatus}?`)) return;
-    
+
     try {
       setUpdatingId(orderId);
       await axios.put(`${API_URL}/${orderId}`, { status: newStatus });
-      
+
       // Update local state to reflect the change immediately
-      setOrders(orders.map(order => 
+      setOrders(orders.map(order =>
         order._id === orderId ? { ...order, status: newStatus } : order
       ));
-      
+
       // We could also re-fetch the entire list
       // fetchOrders();
-      
+
     } catch (err) {
       console.error("Error updating order status:", err);
       // Demo fallback
       if (err.message === 'Network Error' || err.code === 'ERR_NETWORK') {
-         setOrders(orders.map(order => 
-           order._id === orderId ? { ...order, status: newStatus } : order
-         ));
+        setOrders(orders.map(order =>
+          order._id === orderId ? { ...order, status: newStatus } : order
+        ));
       } else {
-         setError(`Failed to update status for order ${orderId}.`);
+        setError(`Failed to update status for order ${orderId}.`);
       }
     } finally {
       setUpdatingId(null);
@@ -124,14 +124,14 @@ const AdminOrdersPage = () => {
           <div className="table-header">
             <h2>Order List</h2>
             <div className="header-actions">
-               <button onClick={fetchOrders} className="btn-secondary btn-sm" disabled={loading}>
-                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '6px'}}><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                 Refresh
-               </button>
-               <span className="badge">{orders.length} Total</span>
+              <button onClick={fetchOrders} className="btn-secondary btn-sm" disabled={loading}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '6px' }}><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                Refresh
+              </button>
+              <span className="badge">{orders.length} Total</span>
             </div>
           </div>
-          
+
           <div className="table-container">
             <table className="product-table orders-table">
               <thead>
@@ -147,7 +147,20 @@ const AdminOrdersPage = () => {
               </thead>
               <tbody>
                 {loading && orders.length === 0 ? (
-                  <tr><td colSpan="7" className="text-center">Loading orders...</td></tr>
+                  Array.from({ length: 5 }).map((_, index) => (
+                    <tr key={index}>
+                      <td><div className="skeleton skeleton-text short"></div></td>
+                      <td><div className="skeleton skeleton-text short" style={{ width: '80%' }}></div></td>
+                      <td><div className="skeleton skeleton-text long"></div></td>
+                      <td>
+                        <div className="skeleton skeleton-text long"></div>
+                        <div className="skeleton skeleton-text short" style={{ width: '40%' }}></div>
+                      </td>
+                      <td><div className="skeleton skeleton-text short" style={{ width: '50%' }}></div></td>
+                      <td><div className="skeleton skeleton-text short" style={{ width: '80%', height: '24px', borderRadius: '12px' }}></div></td>
+                      <td><div className="skeleton skeleton-btn" style={{ height: '32px' }}></div></td>
+                    </tr>
+                  ))
                 ) : orders.length === 0 ? (
                   <tr><td colSpan="7" className="text-center">No orders found.</td></tr>
                 ) : (
@@ -180,7 +193,7 @@ const AdminOrdersPage = () => {
                         </span>
                       </td>
                       <td className="actions-cell">
-                        <select 
+                        <select
                           className="status-select"
                           value={order.status}
                           onChange={(e) => handleStatusChange(order._id, e.target.value)}

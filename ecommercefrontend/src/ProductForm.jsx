@@ -7,7 +7,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
     price: '',
     stock: '',
     category: '',
-    image: ''
+    imageUrl: ''
   });
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         price: initialData.price || '',
         stock: initialData.stock || '',
         category: initialData.category || '',
-        image: initialData.image || ''
+        imageUrl: initialData.imageUrl || ''
       });
     } else {
       setFormData({
@@ -27,7 +27,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         price: '',
         stock: '',
         category: '',
-        image: ''
+        imageUrl: ''
       });
     }
   }, [initialData]);
@@ -39,6 +39,15 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Validation
+    if (Number(formData.price) <= 0) {
+      alert("Price must be greater than 0");
+      return;
+    }
+    if (Number(formData.stock) < 0) {
+      alert("Stock cannot be negative");
+      return;
+    }
     onSubmit(formData);
   };
 
@@ -61,6 +70,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
           <input
             type="number"
             step="0.01"
+            min="0.01"
             name="price"
             value={formData.price}
             onChange={handleChange}
@@ -98,6 +108,7 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
           <label>Stock Quantity</label>
           <input
             type="number"
+            min="0"
             name="stock"
             value={formData.stock}
             onChange={handleChange}
@@ -111,8 +122,8 @@ const ProductForm = ({ initialData, onSubmit, onCancel, loading }) => {
         <label>Image URL</label>
         <input
           type="url"
-          name="image"
-          value={formData.image}
+          name="imageUrl"
+          value={formData.imageUrl}
           onChange={handleChange}
           placeholder="https://..."
         />
